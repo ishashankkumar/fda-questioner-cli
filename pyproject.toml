@@ -1,0 +1,67 @@
+[project]
+name = "fda-questioner-cli"
+version = "1.0.0"
+description = "A CLI tool to ask questions about PDF documents using local AI"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Shashank Kumar", email = "your.email@example.com"}
+]
+keywords = ["pdf", "qa", "cli", "ai", "rag", "ollama", "document-qa"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: General",
+]
+
+dependencies = [
+    "pdfplumber>=0.11.0",
+    "sentence-transformers>=2.2.2",
+    "chromadb>=0.4.22",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.10",
+    "langchain-openai>=0.0.2",
+    "click>=8.1.7",
+    "rich>=13.7.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+fda-questioner = "src.cli_main:cli"
+
+[project.urls]
+Homepage = "https://github.com/ishashankkumar/fda-questioner-cli"
+Repository = "https://github.com/ishashankkumar/fda-questioner-cli"
+Issues = "https://github.com/ishashankkumar/fda-questioner-cli/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

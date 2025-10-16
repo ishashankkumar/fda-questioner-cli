@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include QUICK_REFERENCE.md
+include PROJECT_COMPLETE.md
+include pyproject.toml
+recursive-include src *.py
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude .DS_Store
